@@ -1,0 +1,41 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sunshade-www",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "HUB_API_URL": "https://hub.sunshade.icu"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "env": {
+    "staging": {
+      "name": "sunshade-www-stag",
+      "vars": {
+        "HUB_API_URL": "https://hub-stag.sunshade.icu"
+      },
+      "routes": [
+        {
+          "pattern": "www-stag.sunshade.icu",
+          "custom_domain": true
+        }
+      ]
+    }
+  },
+  "routes": [
+    {
+      "pattern": "www.sunshade.icu",
+      "custom_domain": true
+    },
+    {
+      "pattern": "sunshade.icu",
+      "custom_domain": true
+    }
+  ]
+}

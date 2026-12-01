@@ -1,0 +1,15 @@
+{
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "metrics": {
+    "deliverablesShipped": 42,
+    "engineeringHoursReclaimed": 17.5,
+    "civicHazardsRemediated": 9,
+    "activeContributors": 4,
+    "activeGames": 3,
+    "platformCostUsd": 0
+  },
+  "horizons": [
+    { "id": "year-1", "label": "1-Year Horizon", "completionPercent": 55.5, "completedItems": 5, "totalItems": 9 },
+    { "id": "year-3", "label": "3-Year Horizon", "completionPercent": 25, "completedItems": 2, "totalItems": 8 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "overallStatus": "operational",
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "services": [
+    { "id": "hub", "name": "SunShade Hub", "domain": "https://hub.sunshade.icu", "category": "Core Platform", "status": "operational", "latencyMs": 120, "checkedAt": "2026-12-01T00:00:00.000Z" },
+    { "id": "patchwork", "name": "PatchWork", "domain": "https://patchwork.sunshade.icu", "category": "Civic & Social", "status": "operational", "latencyMs": 140, "checkedAt": "2026-12-01T00:00:00.000Z" },
+    { "id": "arcade", "name": "SunShade Arcade", "domain": "https://hub.sunshade.icu/arcade", "category": "Arcade PWAs", "status": "degraded", "latencyMs": 400, "checkedAt": "2026-12-01T00:00:00.000Z" }
+  ]
+}

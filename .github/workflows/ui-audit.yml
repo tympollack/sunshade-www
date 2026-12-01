@@ -1,0 +1,42 @@
+name: UI Audit
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'index.html'
+      - 'tailwind.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sunshade-www
+      - uses: actions/checkout@v4
+        with:
+          repository: tympollack/sunshade-packages
+          path: sunshade-packages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: sunshade-www/package-lock.json
+      - run: npm ci
+        working-directory: sunshade-www
+      - run: npx playwright install chromium --with-deps
+        working-directory: sunshade-www
+      - run: npm run build
+        working-directory: sunshade-www
+      - name: Start production preview
+        run: |
+          cd sunshade-www
+          npm run preview -- --host 127.0.0.1 > preview.log 2>&1 &
+          npx wait-on http://127.0.0.1:3000
+      - name: Run UI DoD audit
+        working-directory: sunshade-www
+        run: SUNSHADE_AUDIT_URL=http://127.0.0.1:3000 npm run dod:ui
