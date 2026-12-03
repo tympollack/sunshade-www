@@ -31,7 +31,7 @@ function LeaderboardRow({ entry, category }: { entry: LeaderboardEntry; category
         <a href={`/u/${encodeURIComponent(entry.username)}`} className="focus-ring rounded font-semibold text-white hover:text-amber-300">
           {entry.displayName}
         </a>
-        <span className="block text-xs text-stone-500">@{entry.username}</span>
+        <span className="block text-xs text-stone-400">@{entry.username}</span>
       </td>
       <td className="px-4 py-3 text-sm text-stone-300">{tierLabel(entry.ladderTier)}</td>
       <td className="tabular-nums px-4 py-3 text-sm text-amber-200">{highlighted}</td>

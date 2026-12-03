@@ -26,7 +26,7 @@ function AchievementCard({ achievement }: { achievement: PublicAchievement }) {
         </div>
         {achievement.featured ? <span className="rounded-full bg-amber-400/10 px-2 py-1 text-xs font-semibold text-amber-300">Featured</span> : null}
       </div>
-      <p className="mt-3 text-xs text-stone-500">{achievement.appId} · {achievement.points} points</p>
+      <p className="mt-3 text-xs text-stone-400">{achievement.appId} · {achievement.points} points</p>
     </li>
   );
 }
@@ -74,7 +74,7 @@ export function PublicProfilePage({ username }: { username: string }) {
       <header className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Public contributor profile</p>
         <div className="mt-5 flex flex-wrap items-center gap-5">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-orange-600 text-3xl font-black text-white">
+          <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-amber-400 text-3xl font-black text-stone-950">
             {profile.avatarUrl ? <img src={profile.avatarUrl} alt="" className="h-full w-full rounded-3xl object-cover" /> : profile.displayName.slice(0, 1).toUpperCase()}
           </div>
           <div>
@@ -84,9 +84,9 @@ export function PublicProfilePage({ username }: { username: string }) {
         </div>
         {profile.publicBio ? <p className="mt-6 max-w-3xl text-lg leading-8 text-stone-300">{profile.publicBio}</p> : null}
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl bg-stone-950/70 p-4"><dt className="text-sm text-stone-500">Hours sponsored</dt><dd className="tabular-nums mt-1 font-mono text-2xl text-amber-300">{profile.hoursSponsored.toFixed(2)}</dd></div>
-          <div className="rounded-2xl bg-stone-950/70 p-4"><dt className="text-sm text-stone-500">Achievement points</dt><dd className="tabular-nums mt-1 font-mono text-2xl text-amber-300">{profile.achievementPoints}</dd></div>
-          <div className="rounded-2xl bg-stone-950/70 p-4"><dt className="text-sm text-stone-500">Verified civic nodes</dt><dd className="tabular-nums mt-1 font-mono text-2xl text-amber-300">{profile.verifiedCivicNodesCount}</dd></div>
+          <div className="rounded-2xl bg-stone-950/70 p-4"><dt className="text-sm text-stone-400">Hours sponsored</dt><dd className="tabular-nums mt-1 font-mono text-2xl text-amber-300">{profile.hoursSponsored.toFixed(2)}</dd></div>
+          <div className="rounded-2xl bg-stone-950/70 p-4"><dt className="text-sm text-stone-400">Achievement points</dt><dd className="tabular-nums mt-1 font-mono text-2xl text-amber-300">{profile.achievementPoints}</dd></div>
+          <div className="rounded-2xl bg-stone-950/70 p-4"><dt className="text-sm text-stone-400">Verified civic nodes</dt><dd className="tabular-nums mt-1 font-mono text-2xl text-amber-300">{profile.verifiedCivicNodesCount}</dd></div>
         </dl>
         {links.length > 0 ? (
           <nav aria-label="Contributor links" className="mt-6 flex flex-wrap gap-3">

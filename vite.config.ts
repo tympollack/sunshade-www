@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
+  resolve: {
+    dedupe: ['react', 'react-dom']
+  },
   build: {
     sourcemap: false,
     target: 'es2022'

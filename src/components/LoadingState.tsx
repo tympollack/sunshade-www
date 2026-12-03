@@ -2,8 +2,7 @@ import type { ReactNode } from 'react';
 
 export function LoadingBlock({ label = 'Loading public telemetry' }: { label?: string }) {
   return (
-    <div role="status" aria-live="polite" className="animate-pulse rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-      <span className="sr-only">{label}</span>
+    <div role="status" aria-live="polite" aria-label={label} className="animate-pulse rounded-2xl border border-white/10 bg-white/[0.04] p-5">
       <div className="h-4 w-32 rounded bg-stone-700" />
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[0, 1, 2, 3].map((item) => (
