@@ -67,6 +67,18 @@ async function injectProfileOpenGraph(request: Request, env: Env, username: stri
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.hostname === 'sunshade.icu') {
+      const redirectUrl = new URL(request.url);
+      redirectUrl.hostname = 'www.sunshade.icu';
+      return new Response(null, {
+        status: 308,
+        headers: {
+          Location: redirectUrl.toString(),
+          ...SECURITY_HEADERS
+        }
+      });
+    }
+
     if (url.pathname === '/api/health') {
       return healthGET();
     }
