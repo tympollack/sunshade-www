@@ -33,6 +33,11 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: sunshade-www/package-lock.json
+      - name: Build sibling analytics package
+        working-directory: sunshade-packages
+        run: |
+          npm install --legacy-peer-deps --no-audit --no-fund
+          npm run build --workspace=@digitalcanopy/analytics
       - run: npm ci
         working-directory: sunshade-www
       - run: npm run build
