@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sunshade-www
+      - uses: actions/checkout@v4
+        with:
+          repository: tympollack/sunshade-packages
+          path: sunshade-packages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sunshade-www/package-lock.json
+      - name: Build sibling analytics package
+        working-directory: sunshade-packages
+        run: |
+          npm install --legacy-peer-deps --no-audit --no-fund
+          npm run build --workspace=@digitalcanopy/analytics
+      - run: npm ci
+        working-directory: sunshade-www
+      - run: npx tsc --noEmit
+        working-directory: sunshade-www
+      - run: npm run test
+        working-directory: sunshade-www
+      - run: npm run build
+        working-directory: sunshade-www

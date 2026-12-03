@@ -1,0 +1,24 @@
+{
+  "category": "all",
+  "generatedAt": "2026-12-01T00:00:00.000Z",
+  "entries": [
+    {
+      "rank": 1,
+      "username": "demo-builder",
+      "displayName": "Demo Builder",
+      "avatarUrl": null,
+      "publicBio": "Builds public infrastructure.",
+      "publicLinks": { "website": "https://example.com" },
+      "featuredAchievementIds": ["first-deliverable"],
+      "totalPatronageCredits": 125,
+      "hoursSponsored": 2.5,
+      "ladderTier": "trunk_builder",
+      "unlockedAchievementsCount": 8,
+      "achievementPoints": 130,
+      "verifiedCivicNodesCount": 3,
+      "arcadeChaptersCompleted": 1,
+      "arcadeCartridgesPlayed": 2,
+      "arcadeBestScore": 400
+    }
+  ]
+}

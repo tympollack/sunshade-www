@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-worker/
+.wrangler/
+coverage/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.DS_Store

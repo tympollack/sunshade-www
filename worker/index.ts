@@ -1,0 +1,84 @@
+import { GET as healthGET } from '../src/app/api/health/route';
+
+export interface Env {
+  ASSETS: Fetcher;
+  HUB_API_URL?: string;
+}
+
+const SECURITY_HEADERS: Record<string, string> = {
+  'X-Frame-Options': 'DENY',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()'
+};
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>'"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char] || char);
+}
+
+async function fetchProfileSummary(username: string, env: Env) {
+  const base = (env.HUB_API_URL || 'https://hub.sunshade.icu').replace(/\/$/, '');
+  try {
+    const response = await fetch(`${base}/api/public/u/${encodeURIComponent(username)}`, {
+      headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(2500)
+    });
+    if (!response.ok) return null;
+    return await response.json() as { displayName?: string; username?: string; publicBio?: string | null };
+  } catch {
+    return null;
+  }
+}
+
+async function responseTextUncompressed(request: Request, env: Env): Promise<Response> {
+  const headers = new Headers(request.headers);
+  headers.delete('accept-encoding');
+  return env.ASSETS.fetch(new Request(request.url, { method: 'GET', headers }));
+}
+
+async function injectProfileOpenGraph(request: Request, env: Env, username: string): Promise<Response> {
+  const assetResponse = await responseTextUncompressed(request, env);
+  const contentType = assetResponse.headers.get('content-type') || '';
+  if (!contentType.includes('text/html')) return assetResponse;
+
+  const profile = await fetchProfileSummary(username, env);
+  let html = await assetResponse.text();
+  const title = profile?.displayName
+    ? `${profile.displayName} (@${profile.username || username}) | SunShade`
+    : 'Profile is Private or Not Found | SunShade';
+  const description = profile?.displayName
+    ? (profile.publicBio || `${profile.displayName}'s public SunShade contribution profile.`)
+    : 'This SunShade contributor profile is private or unavailable.';
+
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
+  const tags = [
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    `<meta property="og:url" content="https://www.sunshade.icu/u/${escapeHtml(username)}" />`,
+    `<meta name="description" content="${escapeHtml(description)}" />`
+  ].join('\n    ');
+  html = html.replace('</head>', `    ${tags}\n  </head>`);
+
+  const headers = new Headers(assetResponse.headers);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+  return new Response(html, { status: 200, headers });
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/health') {
+      return healthGET();
+    }
+
+    const profileMatch = /^\/u\/([^/]+)\/?$/.exec(url.pathname);
+    if (profileMatch && request.method === 'GET') {
+      return injectProfileOpenGraph(request, env, decodeURIComponent(profileMatch[1]));
+    }
+
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
+} satisfies ExportedHandler<Env>;
