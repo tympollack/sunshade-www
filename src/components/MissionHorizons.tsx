@@ -27,6 +27,13 @@ export function MissionHorizons({ pulse, loading, error }: { pulse: Pulse | null
   if (loading) return <LoadingBlock label="Loading strategic horizon progress" />;
   if (error || !pulse) return <EmptyState title="Strategic horizon progress is temporarily unavailable">The public mission ledger will retry on the next refresh.</EmptyState>;
 
+  const horizonOrder = ['1-year', '3-year', '5-year', '10-year'];
+  const sortedHorizons = [...pulse.horizons].sort((a, b) => {
+    const aIndex = horizonOrder.indexOf(a.id);
+    const bIndex = horizonOrder.indexOf(b.id);
+    return (aIndex === -1 ? horizonOrder.length : aIndex) - (bIndex === -1 ? horizonOrder.length : bIndex);
+  });
+
   return (
     <section id="mission" aria-labelledby="mission-title" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
       <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start">
@@ -45,7 +52,7 @@ export function MissionHorizons({ pulse, loading, error }: { pulse: Pulse | null
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          {pulse.horizons.map((horizon) => (
+          {sortedHorizons.map((horizon) => (
             <HorizonBar
               key={horizon.id}
               label={horizon.label}

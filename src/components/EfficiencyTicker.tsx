@@ -1,12 +1,13 @@
 import type { Pulse } from '../lib/schemas';
 import { EmptyState, LoadingBlock } from './LoadingState';
 
-function Metric({ label, value, prefix = '', suffix = '' }: { label: string; value: number; prefix?: string; suffix?: string }) {
+function Metric({ label, value, prefix = '', suffix = '', decimals = 0 }: { label: string; value: number; prefix?: string; suffix?: string; decimals?: number }) {
+  const formatted = value.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 shadow-sm">
       <dt className="text-sm text-stone-400">{label}</dt>
       <dd className="tabular-nums mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">
-        {prefix}{Math.round(value).toLocaleString()}{suffix}
+        {prefix}{formatted}{suffix}
       </dd>
     </div>
   );
@@ -28,10 +29,10 @@ export function EfficiencyTicker({ pulse, loading, error }: { pulse: Pulse | nul
         </div>
         <dl className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <Metric label="Deliverables shipped" value={pulse.metrics.deliverablesShipped} />
-          <Metric label="Engineering/admin hours reclaimed" value={pulse.metrics.engineeringHoursReclaimed} />
+          <Metric label="Engineering/admin hours reclaimed" value={pulse.metrics.engineeringHoursReclaimed} decimals={2} />
           <Metric label="Civic hazards remediated" value={pulse.metrics.civicHazardsRemediated} />
           <Metric label="Active games" value={pulse.metrics.activeGames} />
-          <Metric label="Platform cost" value={pulse.metrics.platformCostUsd} prefix="$" />
+          <Metric label="Platform cost" value={pulse.metrics.platformCostUsd} prefix="$" decimals={2} />
         </dl>
       </div>
     </section>
