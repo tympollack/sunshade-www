@@ -13,6 +13,8 @@ It does not contain database migrations, database drivers, service-role credenti
 
 ## Local development
 
+Requires Node.js 24+ and npm 11+.
+
 ```sh
 npm install
 npm run dev
