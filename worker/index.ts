@@ -36,6 +36,13 @@ async function responseTextUncompressed(request: Request, env: Env): Promise<Res
   return env.ASSETS.fetch(new Request(request.url, { method: 'GET', headers }));
 }
 
+function replaceOrInsertHeadTag(html: string, pattern: RegExp, replacement: string): string {
+  if (pattern.test(html)) {
+    return html.replace(pattern, () => replacement);
+  }
+  return html.replace('</head>', () => `    ${replacement}\n  </head>`);
+}
+
 async function injectProfileOpenGraph(request: Request, env: Env, username: string): Promise<Response> {
   const assetResponse = await responseTextUncompressed(request, env);
   const contentType = assetResponse.headers.get('content-type') || '';
@@ -43,21 +50,27 @@ async function injectProfileOpenGraph(request: Request, env: Env, username: stri
 
   const profile = await fetchProfileSummary(username, env);
   let html = await assetResponse.text();
+  const resolvedUsername = profile?.username || username;
+  const profileUrl = `https://www.sunshade.icu/u/${encodeURIComponent(resolvedUsername)}`;
   const title = profile?.displayName
-    ? `${profile.displayName} (@${profile.username || username}) | SunShade`
+    ? `${profile.displayName} (@${resolvedUsername}) | SunShade`
     : 'Profile is Private or Not Found | SunShade';
   const description = profile?.displayName
     ? (profile.publicBio || `${profile.displayName}'s public SunShade contribution profile.`)
     : 'This SunShade contributor profile is private or unavailable.';
 
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
-  const tags = [
-    `<meta property="og:title" content="${escapeHtml(title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(description)}" />`,
-    `<meta property="og:url" content="https://www.sunshade.icu/u/${escapeHtml(username)}" />`,
-    `<meta name="description" content="${escapeHtml(description)}" />`
-  ].join('\n    ');
-  html = html.replace('</head>', `    ${tags}\n  </head>`);
+  const escapedTitle = escapeHtml(title);
+  const escapedDescription = escapeHtml(description);
+  const escapedProfileUrl = escapeHtml(profileUrl);
+
+  html = replaceOrInsertHeadTag(html, /<title>[^<]*<\/title>/i, `<title>${escapedTitle}</title>`);
+  html = replaceOrInsertHeadTag(html, /<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${escapedProfileUrl}" />`);
+  html = replaceOrInsertHeadTag(html, /<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${escapedDescription}" />`);
+  html = replaceOrInsertHeadTag(html, /<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${escapedTitle}" />`);
+  html = replaceOrInsertHeadTag(html, /<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${escapedDescription}" />`);
+  html = replaceOrInsertHeadTag(html, /<meta\s+property=["']og:url["'][^>]*>/i, `<meta property="og:url" content="${escapedProfileUrl}" />`);
+  html = replaceOrInsertHeadTag(html, /<meta\s+name=["']twitter:title["'][^>]*>/i, `<meta name="twitter:title" content="${escapedTitle}" />`);
+  html = replaceOrInsertHeadTag(html, /<meta\s+name=["']twitter:description["'][^>]*>/i, `<meta name="twitter:description" content="${escapedDescription}" />`);
 
   const headers = new Headers(assetResponse.headers);
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
