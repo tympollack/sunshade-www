@@ -18,7 +18,7 @@ for (const route of routes) {
     }
 
     const expectedText = route === '/'
-      ? ['Proof of work across the SunShade ecosystem.']
+      ? ['Automation should buy your time back—not feed a monopoly.']
       : ['Profile is Private or Not Found', 'Public profile is temporarily unavailable', 'Public contributor profile'];
 
     await page.waitForFunction(
