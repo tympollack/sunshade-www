@@ -51,10 +51,12 @@ export function ContributionLeaderboard() {
   };
 
   return (
-    <section id="leaderboard" aria-labelledby="leaderboard-title" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Opt-in recognition</p>
-      <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-        <h2 id="leaderboard-title" className="text-2xl font-bold text-white">Contribution leaderboard</h2>
+    <div id="leaderboard" className="mt-12">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Opt-in recognition</p>
+          <h3 className="mt-2 text-xl font-bold text-white">Contribution leaderboard</h3>
+        </div>
         <div role="tablist" aria-label="Leaderboard category" className="flex flex-wrap gap-2">
           {categories.map((item) => (
             <button
@@ -71,12 +73,24 @@ export function ContributionLeaderboard() {
         </div>
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035]">
+      <div className="mt-5 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035]">
         {loading ? <LoadingBlock label="Loading contribution leaderboard" /> : null}
         {!loading && (error || !data || data.entries.length === 0) ? (
-          <EmptyState title="No public contributors are available for this category">
-            Contributors appear here only after they enable a public profile in Hub settings.
-          </EmptyState>
+          <div className="flex flex-wrap items-center justify-between gap-4 p-5 sm:px-6">
+            <p className="max-w-2xl text-sm leading-6 text-stone-300">
+              Profiles are private by default. Claim an open bounty on Tracker or opt in from your SunShade Hub settings to appear here.
+            </p>
+            <a
+              href="https://track.sunshade.icu"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => track('leaderboard_empty_tracker_click', { category })}
+              className="focus-ring inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-sm font-semibold text-amber-200 transition hover:bg-amber-400/20"
+            >
+              <span>Claim a bounty on Tracker</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
         ) : null}
         {!loading && data && data.entries.length > 0 ? (
           <div className="overflow-x-auto">
@@ -97,6 +111,6 @@ export function ContributionLeaderboard() {
           </div>
         ) : null}
       </div>
-    </section>
+    </div>
   );
 }

@@ -2,7 +2,11 @@ import canopyPreset from '@digitalcanopy/ui/tailwind.preset';
 
 export default {
   presets: [canopyPreset],
-  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  content: [
+    './index.html',
+    './src/**/*.{ts,tsx}',
+    './node_modules/@digitalcanopy/ui/src/**/*.{ts,tsx}'
+  ],
   theme: {
     extend: {
       colors: {

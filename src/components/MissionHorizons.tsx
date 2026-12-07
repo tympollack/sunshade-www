@@ -5,7 +5,7 @@ function HorizonBar({ label, percent, completed, total }: { label: string; perce
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
       <div className="flex items-center justify-between gap-3 text-sm">
-        <h3 className="font-semibold text-stone-100">{label}</h3>
+        <h4 className="font-semibold text-stone-100">{label}</h4>
         <span className="tabular-nums font-mono text-amber-300">{percent.toFixed(1)}%</span>
       </div>
       <div
@@ -23,36 +23,58 @@ function HorizonBar({ label, percent, completed, total }: { label: string; perce
   );
 }
 
-export function MissionHorizons({ pulse, loading, error }: { pulse: Pulse | null; loading: boolean; error: string | null }) {
-  if (loading) return <LoadingBlock label="Loading strategic horizon progress" />;
-  if (error || !pulse) return <EmptyState title="Strategic horizon progress is temporarily unavailable">The public mission ledger will retry on the next refresh.</EmptyState>;
+function formatCollapsedHorizonPrefix(horizons: Pulse['horizons']): string {
+  const years = horizons
+    .map((horizon) => {
+      const match = /^(\d+)-year$/i.exec(horizon.id) || /^year-(\d+)$/i.exec(horizon.id);
+      return match ? match[1] : null;
+    })
+    .filter((value): value is string => Boolean(value));
 
-  const horizonOrder = ['1-year', '3-year', '5-year', '10-year'];
+  if (years.length > 0) {
+    return `${years.join('/')}-year`;
+  }
+  return '1/3/10-year';
+}
+
+export function MissionHorizons({ pulse, loading, error }: { pulse: Pulse | null; loading: boolean; error: string | null }) {
+  if (loading) {
+    return (
+      <div className="mt-10">
+        <LoadingBlock label="Loading strategic horizon progress" />
+      </div>
+    );
+  }
+  if (error || !pulse) {
+    return (
+      <div className="mt-10">
+        <EmptyState title="Roadmap horizon progress is temporarily unavailable">
+          The public milestone ledger will retry on the next refresh.
+        </EmptyState>
+      </div>
+    );
+  }
+
+  const horizonOrder = ['1-year', 'year-1', '3-year', 'year-3', '5-year', 'year-5', '10-year', 'year-10'];
   const sortedHorizons = [...pulse.horizons].sort((a, b) => {
     const aIndex = horizonOrder.indexOf(a.id);
     const bIndex = horizonOrder.indexOf(b.id);
     return (aIndex === -1 ? horizonOrder.length : aIndex) - (bIndex === -1 ? horizonOrder.length : bIndex);
   });
 
+  const activeHorizons = sortedHorizons.filter((horizon) => horizon.totalItems > 0);
+  const emptyHorizons = sortedHorizons.filter((horizon) => horizon.totalItems === 0);
+
   return (
-    <section id="mission" aria-labelledby="mission-title" className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-      <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-start">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Digital Canopy mission</p>
-          <h2 id="mission-title" className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Software that returns time and control to the people using it.
-          </h2>
-          <div className="mt-5 space-y-4 text-base leading-7 text-stone-300">
-            <p>
-              SunShade builds localized edge applications for civic coordination, project work, communication, and play. The network is designed around user data ownership, auditable proof-of-work, and zero advertising or behavioral monetization.
-            </p>
-            <p>
-              The Digital Canopy roadmap is tracked in public milestones. Progress below is calculated from completed tracker work items when milestone metadata is present; empty horizons mean no public milestone tree has been tagged yet.
-            </p>
-          </div>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {sortedHorizons.map((horizon) => (
+    <div id="horizons" className="mt-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="text-xl font-bold text-white">Roadmap horizons</h3>
+        <p className="text-xs text-stone-400">Calculated directly from completed public milestone items.</p>
+      </div>
+
+      {activeHorizons.length > 0 ? (
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {activeHorizons.map((horizon) => (
             <HorizonBar
               key={horizon.id}
               label={horizon.label}
@@ -62,7 +84,22 @@ export function MissionHorizons({ pulse, loading, error }: { pulse: Pulse | null
             />
           ))}
         </div>
-      </div>
-    </section>
+      ) : null}
+
+      {emptyHorizons.length > 0 || activeHorizons.length === 0 ? (
+        <p className="mt-4 max-w-2xl text-sm text-stone-300">
+          Additional {formatCollapsedHorizonPrefix(emptyHorizons)} milestones are being tagged on{' '}
+          <a
+            href="https://track.sunshade.icu"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring rounded font-semibold text-amber-300 underline decoration-amber-400/40 underline-offset-4 hover:text-amber-200"
+          >
+            track.sunshade.icu
+          </a>
+          .
+        </p>
+      ) : null}
+    </div>
   );
 }

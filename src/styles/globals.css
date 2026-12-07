@@ -10,6 +10,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 9.5rem;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
 
 body {

@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 
 const baseUrl = (process.env.SUNSHADE_AUDIT_URL || 'http://127.0.0.1:3000').replace(/\/$/, '');
-const routes = ['/', '/u/demo'];
+const routes = ['/', '/u/demo', '/privacy', '/eula'];
 const failures = [];
 const browser = await chromium.launch({ headless: true });
 
@@ -19,7 +19,11 @@ for (const route of routes) {
 
     const expectedText = route === '/'
       ? ['Automation should buy your time back—not feed a monopoly.']
-      : ['Profile is Private or Not Found', 'Public profile is temporarily unavailable', 'Public contributor profile'];
+      : route === '/privacy'
+        ? ['Privacy Policy']
+        : route === '/eula'
+          ? ['EULA & Terms of Use']
+          : ['Profile is Private or Not Found', 'Public profile is temporarily unavailable', 'Public contributor profile'];
 
     await page.waitForFunction(
       (expected) => {

@@ -5,7 +5,7 @@ function Metric({ label, value, prefix = '', suffix = '', decimals = 0 }: { labe
   const formatted = value.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 shadow-sm">
-      <dt className="text-sm text-stone-400">{label}</dt>
+      <dt className="text-sm text-stone-300">{label}</dt>
       <dd className="tabular-nums mt-2 font-mono text-2xl font-bold text-white sm:text-3xl">
         {prefix}{formatted}{suffix}
       </dd>
@@ -15,16 +15,7 @@ function Metric({ label, value, prefix = '', suffix = '', decimals = 0 }: { labe
 
 export function EfficiencyTicker({ pulse, loading, error }: { pulse: Pulse | null; loading: boolean; error: string | null }) {
   return (
-    <section id="efficiency" aria-labelledby="efficiency-title" className="mx-auto max-w-7xl px-4 py-4 sm:px-6">
-      <div className="mb-6 max-w-2xl">
-        <h2 id="efficiency-title" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Proof, Not Promises.
-        </h2>
-        <p className="mt-3 text-base leading-7 text-stone-300">
-          Every line of code, civic repair, and hour reclaimed across our network is tracked in the open. Below is our live ecosystem ledger—updated directly from our production nodes and public workboards.
-        </p>
-      </div>
-
+    <div id="efficiency" className="mt-8">
       {loading ? <LoadingBlock label="Loading reverse invoice metrics" /> : null}
       {!loading && (error || !pulse) ? <EmptyState title="Reverse invoice metrics are temporarily unavailable" /> : null}
       {!loading && !error && pulse ? (
@@ -45,6 +36,6 @@ export function EfficiencyTicker({ pulse, loading, error }: { pulse: Pulse | nul
           </dl>
         </div>
       ) : null}
-    </section>
+    </div>
   );
 }
