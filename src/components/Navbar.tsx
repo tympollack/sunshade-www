@@ -3,10 +3,10 @@ import { useAnalyticsEvent } from '@digitalcanopy/analytics/react';
 const hubUrl = import.meta.env.NEXT_PUBLIC_HUB_URL || 'https://hub.sunshade.icu';
 
 const navLinks = [
-  { href: '#how-it-works', label: 'How It Works' },
-  { href: '#apps', label: 'Apps' },
-  { href: '#live-ledger', label: 'Live Ledger' },
-  { href: '#start-here', label: 'Start Here' }
+  { href: '/#how-it-works', label: 'How It Works' },
+  { href: '/#apps', label: 'Apps' },
+  { href: '/#live-ledger', label: 'Live Ledger' },
+  { href: '/#start-here', label: 'Start Here' }
 ] as const;
 
 export function Navbar() {

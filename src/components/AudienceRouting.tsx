@@ -36,7 +36,7 @@ export function AudienceRouting() {
   const track = useAnalyticsEvent();
 
   return (
-    <section id="start-here" aria-labelledby="start-title" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <section id="start-here" aria-labelledby="start-title" className="mx-auto max-w-7xl scroll-mt-36 px-4 py-10 sm:px-6 md:scroll-mt-20">
       <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Start here</p>
       <h2 id="start-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
         Where Do You Want to Start?

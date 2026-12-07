@@ -17,6 +17,10 @@ export function RootLayout({ children }: { children: ReactNode }) {
         <SiteFooter
           currentOrigin="https://www.sunshade.icu"
           disclosureNote="Public proof-of-work portal. Public aggregate data only."
+          legalLinks={[
+            { label: 'Privacy Policy', href: '/privacy' },
+            { label: 'EULA & Terms', href: '/eula' }
+          ]}
         />
       </div>
     </AnalyticsProvider>

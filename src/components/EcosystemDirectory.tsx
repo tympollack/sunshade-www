@@ -13,7 +13,7 @@ export function EcosystemDirectory() {
   const track = useAnalyticsEvent();
 
   return (
-    <section id="apps" aria-labelledby="directory-title" className="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6">
+    <section id="apps" aria-labelledby="directory-title" className="mx-auto max-w-7xl scroll-mt-36 px-4 pb-12 pt-4 sm:px-6 md:scroll-mt-20">
       <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Active network</p>
       <h2 id="directory-title" className="mt-2 text-2xl font-bold text-white">Application directory</h2>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

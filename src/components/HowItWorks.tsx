@@ -34,7 +34,7 @@ export function HowItWorks() {
   const track = useAnalyticsEvent();
 
   return (
-    <section id="how-it-works" aria-labelledby="how-it-works-title" className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <section id="how-it-works" aria-labelledby="how-it-works-title" className="mx-auto max-w-7xl scroll-mt-36 px-4 py-10 sm:px-6 md:scroll-mt-20">
       <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Self-funding flywheel</p>
       <h2 id="how-it-works-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
         How the Machine Works

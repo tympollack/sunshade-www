@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useAnalyticsPageview } from '@digitalcanopy/analytics/react';
 import { AudienceRouting } from '../components/AudienceRouting';
 import { CanopyContrast } from '../components/CanopyContrast';
@@ -15,6 +16,10 @@ export function HomePage() {
   const pulseState = usePulse();
   const statusState = useStatusMatrix();
 
+  useEffect(() => {
+    document.title = 'The Digital Canopy | SunShade Systems';
+  }, []);
+
   return (
     <>
       <HeroThesis />
@@ -22,7 +27,7 @@ export function HomePage() {
       <HowItWorks />
       <AudienceRouting />
       <EcosystemDirectory />
-      <section id="live-ledger" aria-labelledby="live-ledger-title" className="mx-auto max-w-7xl border-t border-white/10 px-4 py-12 sm:px-6 sm:py-16">
+      <section id="live-ledger" aria-labelledby="live-ledger-title" className="mx-auto max-w-7xl scroll-mt-36 border-t border-white/10 px-4 py-12 sm:px-6 sm:py-16 md:scroll-mt-20">
         <div className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-amber-400">Live telemetry • Early Alpha</p>
           <h2 id="live-ledger-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">

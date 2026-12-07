@@ -15,7 +15,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "test:render": "node scripts/render-smoke.mjs",
-    "dod:ui": "sunshade-ui-audit --routes /,/u/demo --viewports compact:320x568,mobile:375x667,desktop:1280x800 && npm run test:render",
+    "dod:ui": "sunshade-ui-audit --routes /,/u/demo,/privacy,/eula --viewports compact:320x568,mobile:375x667,desktop:1280x800 && npm run test:render",
     "deploy": "npm run build && wrangler deploy",
     "deploy:staging": "npm run build && wrangler deploy --env staging"
   },
