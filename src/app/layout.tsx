@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { AnalyticsProvider } from '@digitalcanopy/analytics/react';
+import { SiteFooter } from '@digitalcanopy/ui/footer';
 import { Navbar } from '../components/Navbar';
 
 const hubApiUrl = import.meta.env.NEXT_PUBLIC_HUB_API_URL || 'https://hub.sunshade.icu';
@@ -13,9 +14,10 @@ export function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <Navbar />
         <main id="main-content">{children}</main>
-        <footer className="border-t border-white/10 px-4 py-8 text-center text-sm text-stone-400 sm:px-6">
-          SunShade Systems public proof-of-work portal. Public aggregate data only.
-        </footer>
+        <SiteFooter
+          currentOrigin="https://www.sunshade.icu"
+          disclosureNote="Public proof-of-work portal. Public aggregate data only."
+        />
       </div>
     </AnalyticsProvider>
   );
