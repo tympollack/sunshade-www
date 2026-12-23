@@ -20,7 +20,7 @@
     "deploy:staging": "npm run build && wrangler deploy --env staging"
   },
   "dependencies": {
-    "@digitalcanopy/analytics": "file:../sunshade-packages/packages/analytics",
+    "@digitalcanopy/analytics": "^0.3.0",
     "@digitalcanopy/ui": "^0.4.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
