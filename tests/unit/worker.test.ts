@@ -28,6 +28,15 @@ describe('worker apex canonicalization', () => {
     expect(response.status).toBe(308);
     expect(response.headers.get('location')).toBe('https://www.sunshade.icu/u/demo?tab=achievements');
     expect(response.headers.get('x-frame-options')).toBe('DENY');
+    expect(response.headers.get('strict-transport-security')).toBe('max-age=63072000; includeSubDomains; preload');
+  });
+
+  it('includes HSTS and security headers on /api/health', async () => {
+    const response = await worker.fetch(new Request('https://www.sunshade.icu/api/health'), mockEnv());
+    expect(response.status).toBe(200);
+    expect(response.headers.get('strict-transport-security')).toBe('max-age=63072000; includeSubDomains; preload');
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(response.headers.get('cache-control')).toBe('no-store');
   });
 
   it('serves homepage metadata unchanged on www root', async () => {

@@ -6,6 +6,7 @@ export interface Env {
 }
 
 const SECURITY_HEADERS: Record<string, string> = {
+  'Strict-Transport-Security': 'max-age=63072000; includeSubDomains; preload',
   'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -93,7 +94,14 @@ export default {
     }
 
     if (url.pathname === '/api/health') {
-      return healthGET();
+      const healthResponse = healthGET();
+      const headers = new Headers(healthResponse.headers);
+      for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+      return new Response(healthResponse.body, {
+        status: healthResponse.status,
+        statusText: healthResponse.statusText,
+        headers
+      });
     }
 
     const profileMatch = /^\/u\/([^/]+)\/?$/.exec(url.pathname);
