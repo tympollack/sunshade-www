@@ -21,10 +21,6 @@ permissions:
   contents: write
   pull-requests: write
 
-concurrency:
-  group: dependabot-automerge-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
-
 jobs:
   automerge:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
