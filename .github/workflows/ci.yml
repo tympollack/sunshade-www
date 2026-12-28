@@ -30,6 +30,8 @@ jobs:
         working-directory: sunshade-www
       - run: npx tsc --noEmit
         working-directory: sunshade-www
+      - run: npm run lint
+        working-directory: sunshade-www
       - run: npm run test
         working-directory: sunshade-www
       - run: npm run build

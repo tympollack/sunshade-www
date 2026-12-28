@@ -17,7 +17,8 @@
     "test:render": "node scripts/render-smoke.mjs",
     "dod:ui": "sunshade-ui-audit --routes /,/u/demo,/privacy,/eula --viewports compact:320x568,mobile:375x667,desktop:1280x800 && npm run test:render",
     "deploy": "npm run build && wrangler deploy",
-    "deploy:staging": "npm run build && wrangler deploy --env staging"
+    "deploy:staging": "npm run build && wrangler deploy --env staging",
+    "lint": "eslint . --max-warnings 2"
   },
   "dependencies": {
     "@digitalcanopy/analytics": "^0.3.0",
@@ -40,6 +41,12 @@
     "vite": "7.3.8",
     "vitest": "^5.1.2",
     "wait-on": "^8.0.1",
-    "wrangler": "4.177.0"
+    "wrangler": "4.177.0",
+    "eslint": "^10.17.0",
+    "@digitalcanopy/eslint-config": "^0.2.0",
+    "globals": "^16.0.0"
+  },
+  "overrides": {
+    "eslint": "$eslint"
   }
 }
