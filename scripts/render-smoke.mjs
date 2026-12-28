@@ -27,6 +27,9 @@ for (const route of routes) {
 
     await page.waitForFunction(
       (expected) => {
+        // This callback is serialized and executed inside the headless browser
+        // by waitForFunction; document is a browser global there, not Node.
+        // eslint-disable-next-line no-undef
         const text = document.getElementById('root')?.innerText || '';
         return expected.some((value) => text.includes(value));
       },
